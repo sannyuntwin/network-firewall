@@ -1,0 +1,47 @@
+# Node.js
+node_modules/
+dist/
+
+# Rust
+target/
+**/*.rs.bk
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+firewall.log*
+
+# Temporary files
+*.tmp
+*.temp
+
+# Git
+.git/
+.gitignore
+
+# Docker
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# Python (backup server)
+web_server.py
+*.pyc
+
+# Executables
+demo.exe
+firewall_web.exe
+
+# Config backups
+Cargo-original.toml
+Cargo-simple.toml
+Cargo-simple-clean.toml

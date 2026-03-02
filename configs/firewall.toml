@@ -1,0 +1,43 @@
+[firewall]
+# Network interface to monitor
+interface = "eth0"
+# Enable logging
+logging = true
+# Log level (trace, debug, info, warn, error)
+log_level = "info"
+# Log file path
+log_file = "logs/firewall.log"
+
+[api]
+# Enable REST API
+enabled = true
+# API server port
+port = 3000
+# API bind address
+bind_address = "0.0.0.0"
+# Enable CORS
+cors_enabled = true
+
+[state]
+# Enable stateful packet inspection
+stateful = true
+# Connection timeout in seconds
+connection_timeout = 300
+# Maximum connections in state table
+max_connections = 10000
+
+[rules]
+# Default action when no rule matches
+default_action = "allow"
+# Rules file path
+rules_file = "configs/rules.json"
+# Auto-reload rules on file change
+auto_reload = true
+
+[performance]
+# Packet processing threads
+worker_threads = 4
+# Packet buffer size
+buffer_size = 65536
+# Enable zero-copy packet processing
+zero_copy = true

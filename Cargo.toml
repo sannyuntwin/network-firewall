@@ -1,0 +1,73 @@
+[package]
+name = "network-firewall"
+version = "1.0.0"
+edition = "2021"
+description = "A high-performance network firewall in Rust with comprehensive features"
+authors = ["Network Firewall Team"]
+license = "MIT"
+repository = "https://github.com/network-firewall/network-firewall"
+keywords = ["firewall", "network", "security", "rust", "packet-filtering"]
+categories = ["network-programming", "security"]
+
+[[bin]]
+name = "network-firewall"
+path = "src/main.rs"
+
+[dependencies]
+# Core dependencies
+tokio = { version = "1.0", features = ["rt-multi-thread", "macros", "signal", "fs", "io-util", "net"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+toml = "0.8"
+thiserror = "1.0"
+anyhow = "1.0"
+
+# Web Frameworks (choose one or use all)
+axum = { version = "0.7", features = ["macros", "json"], optional = true }
+actix-web = { version = "4.0", optional = true }
+rocket = { version = "0.5", features = ["json"], optional = true }
+
+# Web Framework Dependencies
+tower = { version = "0.4", features = ["full"], optional = true }
+tower-http = { version = "0.5", features = ["cors", "trace"], optional = true }
+hyper = { version = "1.0", features = ["full"], optional = true }
+actix-cors = { version = "0.7", optional = true }
+rocket_cors = { version = "0.6", optional = true }
+
+# Logging
+log = "0.4"
+env_logger = "0.10"
+chrono = { version = "0.4", features = ["serde"] }
+tracing = { version = "0.1", optional = true }
+tracing-subscriber = { version = "0.3", features = ["env-filter"], optional = true }
+
+# CLI
+clap = { version = "4.0", features = ["derive"] }
+
+# Utilities
+uuid = { version = "1.0", features = ["v4"] }
+url = "2.5"
+futures = "0.3"
+lazy_static = { version = "1.4", optional = true }
+
+[features]
+default = ["axum"]
+axum = ["dep:axum", "dep:tower", "dep:tower-http", "dep:hyper", "dep:tracing", "dep:tracing-subscriber"]
+actix = ["dep:actix-web", "dep:actix-cors"]
+rocket = ["dep:rocket", "dep:rocket_cors", "dep:lazy_static"]
+all = ["axum", "actix", "rocket"]
+
+[dev-dependencies]
+tokio-test = "0.4"
+tempfile = "3.0"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[profile.dev]
+opt-level = 0
+debug = true

@@ -1,0 +1,31 @@
+# Rust
+/target/
+**/*.rs.bk
+Cargo.lock
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+firewall.log*
+
+# Configuration backups
+firewall.json.bak
+*.json.bak
+
+# Temporary files
+*.tmp
+*.temp
+
+# Build artifacts
+/target/
+/release/
+/debug/

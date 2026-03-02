@@ -1,0 +1,78 @@
+{
+  "rules": [
+    {
+      "id": "block_malicious_ips",
+      "name": "Block Malicious IPs",
+      "action": "deny",
+      "enabled": true,
+      "priority": 10,
+      "conditions": {
+        "source_ip": ["192.168.1.100", "10.0.0.50"],
+        "description": "Block known malicious IP addresses"
+      }
+    },
+    {
+      "id": "allow_ssh",
+      "name": "Allow SSH",
+      "action": "allow",
+      "enabled": true,
+      "priority": 20,
+      "conditions": {
+        "destination_port": 22,
+        "protocol": "tcp",
+        "description": "Allow SSH connections on port 22"
+      }
+    },
+    {
+      "id": "allow_http_https",
+      "name": "Allow HTTP/HTTPS",
+      "action": "allow",
+      "enabled": true,
+      "priority": 30,
+      "conditions": {
+        "destination_port": [80, 443],
+        "protocol": "tcp",
+        "description": "Allow web traffic on ports 80 and 443"
+      }
+    },
+    {
+      "id": "block_suspicious_ports",
+      "name": "Block Suspicious Ports",
+      "action": "deny",
+      "enabled": true,
+      "priority": 15,
+      "conditions": {
+        "destination_port": [4444, 5555, 6666, 7777],
+        "description": "Block connections to suspicious ports"
+      }
+    },
+    {
+      "id": "allow_dns",
+      "name": "Allow DNS",
+      "action": "allow",
+      "enabled": true,
+      "priority": 25,
+      "conditions": {
+        "destination_port": 53,
+        "protocol": "udp",
+        "description": "Allow DNS queries on port 53"
+      }
+    },
+    {
+      "id": "allow_established",
+      "name": "Allow Established Connections",
+      "action": "allow",
+      "enabled": true,
+      "priority": 100,
+      "conditions": {
+        "state": "established",
+        "description": "Allow established and related connections"
+      }
+    }
+  ],
+  "metadata": {
+    "version": "1.0",
+    "last_modified": "2024-01-01T00:00:00Z",
+    "total_rules": 6
+  }
+}
